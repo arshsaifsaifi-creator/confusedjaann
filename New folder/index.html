@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>For Feriha — Arsh ki jaan</title>
+<style>
+  :root{--bg:#0b0f1a;--accent:#ff6aa7;--muted:#bfa7b8;--card:#0f1724}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+    background: radial-gradient(600px 300px at 10% 20%, rgba(120,30,60,0.07), transparent),
+                linear-gradient(180deg,#05060a,var(--bg));
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    padding:24px;
+  }
+  .wrap{
+    width:min(980px,96%);
+    max-width:900px;
+    border-radius:14px;
+    padding:28px;
+    background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));
+    box-shadow:0 12px 50px rgba(0,0,0,0.6);
+  }
+  .page{
+    min-height:360px;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    text-align:center;
+    padding:18px;
+    transition:opacity 420ms ease, transform 420ms ease;
+  }
+  .page.active{display:flex;opacity:1;transform:translateY(0)}
+  .page.hidden{opacity:0;transform:translateY(8px)}
+  h1{font-size:2.2rem;letter-spacing:0.6px;margin-bottom:10px}
+  p.lead{color:var(--muted);max-width:820px;line-height:1.6;font-size:1.05rem}
+  .btn{
+    margin-top:22px;
+    padding:10px 16px;
+    border-radius:12px;
+    border:none;
+    background:linear-gradient(90deg,var(--accent),#ff3b8f);
+    color:white;
+    font-weight:800;
+    cursor:pointer;
+    box-shadow:0 12px 34px rgba(255,90,150,0.08);
+  }
+  .btn.ghost{
+    background:transparent;
+    border:1px solid rgba(255,90,150,0.08);
+    color:var(--accent);
+    box-shadow:none;
+  }
+  .moon-stage{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:14px;
+  }
+  .moon-wrap{
+    width:340px;
+    height:340px;
+    display:grid;
+    place-items:center;
+    border-radius:14px;
+    background:linear-gradient(180deg,#08101b33,transparent);
+    border:1px solid rgba(255,255,255,0.03);
+  }
+  .moon-emoji{
+    font-size:120px;
+    transition:all 0.4s ease;
+  }
+  video{
+    width:100%;
+    height:100%;
+    border-radius:14px;
+    object-fit:cover;
+    display:none;
+  }
+  .controls{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:12px}
+  select{
+    background:transparent;
+    border-radius:10px;
+    padding:8px 10px;
+    border:1px solid rgba(255,255,255,0.06);
+    color:#fff;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap" role="main">
+    <section class="page active" id="page-1">
+      <h1 id="helloTxt">Hello</h1>
+      <p class="lead" id="novelHint">(a little something...)</p>
+      <button class="btn" id="to2">Continue ➜</button>
+    </section>
+
+    <section class="page hidden" id="page-2">
+      <h1>Feriha🎀</h1>
+      <p class="lead" id="sweetPara">
+        Novel padhoge? 
+
+Here's the novel for you👀--
+
+Love? What is love.. is it just a theory? Or a illusion that created by humans?... For people it's just a personal need that a human required for live and be happy, but for me... For me there a person who is meant more than love for me... With that person I feel light, relaxed , livable , feels like I am living. It doesn't just a personal need for me. She is everything for me, i wonder what makes me fall in love with her??... Does we need something to fall in love? My heart feel happiness while talking to her, I feels like I am living my childhood again while talking to her , I don't feel sadness when I am with her, does that is the thing that makes everyone in love?.. I don't know about love too much.. only thing is I know that I can't see her sad, she is my whole world, she is just not a human for me, i can't compare her with my heart, "she is my soul. A body without a soul is just a corpse , same here.. without her I am nothing more than a corpse. My sweetheart. My love . My morning . My night.. she is my soul🥹. " I born again when I met you💗" FERIHA you are my everything 🥹💗 don't be sad, don't be naraz with me. ( naraz ko english mai likhna nhi aaya😭) 🥹meri jaan feriha mera khwab i love you. I love you so much..
+
+
+Writer..
+~feriha's lover
+      </p>
+      <button class="btn" id="to3">Continue ➜</button>
+    </section>
+
+    <section class="page hidden" id="page-3">
+      <h1>Dekhna chahoge ye novel kiske liye hai?👀</h1>
+      <p class="lead">click on continue to check it's for whom and specially change the quality to see clearly</p>
+      <div class="controls">
+        <button class="btn" id="to4">Continue ➜</button>
+        <button class="btn ghost" id="back2">Back</button>
+      </div>
+    </section>
+
+    <section class="page hidden" id="page-4">
+      <div class="moon-stage">
+        <div class="moon-wrap" id="moonWrap">
+          <div id="moonEmoji" class="moon-emoji">🌙</div>
+          <video id="cameraFeed" autoplay></video>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <label style="color:var(--muted)">Quality:</label>
+          <select id="qualitySelect" aria-label="Moon quality">
+            <option value="144">144p (low)</option>
+            <option value="camera">1080p</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="btn" id="to5">Continue ➜</button>
+          <button class="btn ghost" id="back3">Back</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page hidden" id="page-5">
+      <h1>Arsh ke chaand<3</h1>
+      <p class="lead" id="finalLines">
+        mai aapko bewajah chaand nhi kehta, even chand mai bhi daag ho sakta hai lekin aa mai nhi ,
+"tumhe chaand mai kehta tha magar usme bhi daag hai , tumhe suraj mai kehta tha magar usme bhi aag hai,
+ tumhe itna hi kehta hu ki mujhko tumse pyar hai tumse pyar hai tumse pyar hai." MERI JAAN jaise chaand ke bagair ye aasmaan suna hai vaise hi aapke bagair mai.. exist karunga magar koi matlab nhi rahega..
+kaash mera ye chaand meri iss mohhabat ko dekhke muskura dei. i love you feriha, i love you..
+      </p>
+      <button class="btn" id="restart">Finish & Restart</button>
+    </section>
+  </div>
+
+  <!-- Background Audio -->
+  <audio id="bgMusic" src="Tatlı İntikam Dizi Müzikleri - Aşk Bakışlarımızda.mp3" preload="auto" loop></audio>
+
+<script>
+  const pages=['page-1','page-2','page-3','page-4','page-5'];
+  const audio=document.getElementById('bgMusic');
+  function show(id){
+    pages.forEach(p=>{
+      const el=document.getElementById(p);
+      if(p===id){el.classList.add('active');el.classList.remove('hidden');}
+      else{el.classList.remove('active');el.classList.add('hidden');}
+    });
+  }
+
+  // page navigation
+  document.getElementById('to2').onclick=()=>{
+    audio.play().catch(()=>console.log("Autoplay blocked, user interaction needed."));
+    show('page-2');
+  };
+  document.getElementById('to3').onclick=()=>show('page-3');
+  document.getElementById('to4').onclick=()=>show('page-4');
+  document.getElementById('to5').onclick=()=>show('page-5');
+  document.getElementById('back2').onclick=()=>show('page-2');
+  document.getElementById('back3').onclick=()=>show('page-3');
+  document.getElementById('restart').onclick=()=>show('page-1');
+
+  const helloTxt=document.getElementById('helloTxt');
+  const novelHint=document.getElementById('novelHint');
+  setTimeout(()=>{helloTxt.textContent='Hello...';},200);
+  setTimeout(()=>{helloTxt.textContent='Hello';novelHint.textContent='I thought you like to read novels...';},1500);
+
+  const moonEmoji=document.getElementById('moonEmoji');
+  const cameraFeed=document.getElementById('cameraFeed');
+  const qualitySelect=document.getElementById('qualitySelect');
+
+  qualitySelect.addEventListener('change',()=>{
+    const q=qualitySelect.value;
+    if(q==='144'){
+      moonEmoji.style.fontSize='120px';
+      moonEmoji.style.filter='blur(2px)';
+      moonEmoji.style.display='block';
+      cameraFeed.style.display='none';
+    }
+    if(q==='camera'){
+      moonEmoji.style.display='none';
+      cameraFeed.style.display='block';
+      navigator.mediaDevices.getUserMedia({video:true})
+        .then(stream=>{cameraFeed.srcObject=stream;})
+        .catch(err=>{alert('Camera access blocked or not available');});
+    }
+  });
+</script>
+</body>
+</html>
